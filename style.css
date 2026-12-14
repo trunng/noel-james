@@ -1,0 +1,351 @@
+:root {
+  --bg1: #06101f;
+  --bg2: #0f2547;
+  --bg3: #24476f;
+  --gold: #ffd166;
+  --gold2: #f4a236;
+  --red: #c8143c;
+  --cream: #fffaf2;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  color: #eef4ff;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2) 55%, var(--bg3)) fixed;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+#snow2d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main { position: relative; z-index: 1; }
+
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#scene:active { cursor: grabbing; }
+#scene.hovering { cursor: pointer; }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+}
+.hero-overlay header { padding-top: clamp(8px, 3vh, 32px); }
+
+.hero-title {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 5rem);
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 214, 120, 0.85), 0 0 34px rgba(255, 110, 140, 0.55);
+}
+.heart {
+  display: inline-block;
+  color: #ff4d6d;
+  animation: beat 1.2s ease-in-out infinite;
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+.hero-sub {
+  margin-top: 6px;
+  font-size: clamp(0.9rem, 2.4vw, 1.15rem);
+  opacity: 0.85;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero-bottom { display: grid; justify-items: center; gap: 10px; }
+.hint {
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  opacity: 0.75;
+  background: rgb(0 0 0 / 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.scroll-btn {
+  pointer-events: auto;
+  text-decoration: none;
+  color: #3a1d00;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  box-shadow: 0 6px 24px rgb(255 190 80 / 0.45);
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+.loader {
+  position: fixed;
+  inset: 0;
+  text-align: center;
+  padding: 16px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: var(--bg1);
+  z-index: 50;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+.open-btn {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  padding: 14px 28px;
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* Nút nhạc */
+.music-btn {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  color: #3a1d00;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  box-shadow: 0 6px 24px rgb(255 190 80 / 0.45);
+}
+.music-btn[hidden] { display: none; }
+.music-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.music-btn[aria-pressed="true"] .music-icon { animation: spin 3s linear infinite; }
+.music-btn[aria-pressed="false"] { opacity: 0.7; filter: grayscale(0.6); }
+.music-btn[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 3px;
+  background: #3a1d00;
+  rotate: -45deg;
+  border-radius: 2px;
+  inset: 0;
+  margin: auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader.done { opacity: 0; visibility: hidden; }
+.loader-tree { font-size: 64px; animation: beat 1.4s infinite; }
+
+/* ================= CARDS ================= */
+.cards-section {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(48px, 8vw, 100px) clamp(14px, 4vw, 48px);
+  text-align: center;
+}
+.section-title {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  color: #fff;
+  text-shadow: 0 0 18px rgb(255 200 120 / 0.5);
+}
+.section-sub { opacity: 0.75; margin: 4px 0 clamp(32px, 5vw, 56px); }
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible, .card:focus-visible, .nav-btn:focus-visible, .scroll-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.btn-gold {
+  color: #3a1d00;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  box-shadow: 0 6px 20px rgb(255 190 80 / 0.35);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: clamp(20px, 3.5vw, 40px);
+  perspective: 1200px;
+}
+@media (max-width: 520px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+}
+
+.card {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  animation: drop-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-30px) rotate(-6deg); }
+}
+.card-inner {
+  position: relative;
+  display: block;
+  background: var(--cream);
+  padding: 10px 10px 12px;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.4);
+  transform: rotate(var(--tilt));
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.45s;
+}
+.card-inner::before { /* băng dính */
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 70px;
+  height: 24px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgb(255 230 160 / 0.75);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.card:hover .card-inner,
+.card:focus-visible .card-inner {
+  transform: rotate(0deg) translateY(-10px) rotateX(8deg) rotateY(-10deg) scale(1.04);
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.5), 0 0 30px rgb(255 200 120 / 0.25);
+}
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #eee;
+}
+.card-title {
+  display: block;
+  margin-top: 8px;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 3.6vw, 1.45rem);
+  color: var(--red);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer {
+  text-align: center;
+  padding: 32px 16px max(32px, env(safe-area-inset-bottom));
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+/* ================= DIALOG ================= */
+dialog.letter {
+  border: 0;
+  padding: 0;
+  width: min(92vw, 440px);
+  max-height: 92svh;
+  border-radius: 18px;
+  background: var(--cream);
+  color: #3b2a2a;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+}
+dialog.letter:modal { overscroll-behavior: contain; }
+dialog.letter[open] { animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+dialog.letter::backdrop {
+  background: rgb(4 10 24 / 0.7);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85) rotate(-3deg); }
+}
+.letter-photo { margin: 0; padding: 14px 14px 0; }
+.letter-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.letter-body { padding: 14px 22px 22px; text-align: center; }
+.letter-body h2 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.8rem, 6vw, 2.3rem);
+  color: var(--red);
+}
+#dlgMsg { margin-top: 6px; line-height: 1.7; white-space: pre-line; }
+.letter-sign {
+  margin-top: 10px;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.3rem;
+  color: #7a4a2a;
+}
+.letter-nav {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--red);
+  background: #f4e6d6;
+}
+.nav-btn:hover { background: #ecd6bf; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

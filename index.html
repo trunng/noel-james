@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Merry Christmas 🎄</title>
+  <meta name="theme-color" content="#06101f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="snow2d" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- ===== HERO 3D ===== -->
+    <section class="hero" aria-label="Cây thông Noel 3D">
+      <canvas id="scene"></canvas>
+
+      <div class="loader" id="loader">
+        <div class="loader-tree">🎄</div>
+        <p id="loaderText">Đang trang trí cây thông...</p>
+        <button class="btn btn-gold open-btn" id="openBtn" type="button" hidden>🎁 Mở quà nha <span data-crush>James</span></button>
+      </div>
+
+      <div class="hero-overlay">
+        <header>
+          <h1 class="hero-title">Merry Christmas, <span data-crush>James</span> <span class="heart">❤</span></h1>
+          <p class="hero-sub">Giáng sinh này, có một người đang nghĩ về <span data-crush>James</span>...</p>
+        </header>
+        <div class="hero-bottom">
+          <p class="hint" id="hint">Kéo để xoay cây • Bấm vào tấm ảnh để mở thiệp</p>
+          <a class="scroll-btn" href="#cards">Xem thiệp <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THIỆP ===== -->
+    <section class="cards-section" id="cards">
+      <h2 class="section-title">Những tấm thiệp gửi <span data-crush>James</span> 💌</h2>
+      <p class="section-sub">Bấm vào từng tấm thiệp để đọc lời nhắn nhé</p>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer class="footer">
+      Made with ❤ by <span data-from>Jun</span> • Giáng sinh <span id="year"></span>
+    </footer>
+  </main>
+
+  <!-- ===== NÚT NHẠC ===== -->
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Bật/tắt nhạc" aria-pressed="false" hidden>
+    <span class="music-icon" aria-hidden="true">🎵</span>
+  </button>
+
+  <!-- ===== DIALOG THIỆP ===== -->
+  <dialog id="cardDialog" class="letter" closedby="any" aria-labelledby="dlgTitle">
+    <figure class="letter-photo">
+      <img id="dlgImg" alt="" />
+    </figure>
+    <div class="letter-body">
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgMsg"></p>
+      <p class="letter-sign">— <span data-from>Jun</span> —</p>
+      <div class="letter-nav">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Thiệp trước">‹</button>
+        <form method="dialog"><button class="btn btn-gold" type="submit">Đóng</button></form>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="Thiệp sau">›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
